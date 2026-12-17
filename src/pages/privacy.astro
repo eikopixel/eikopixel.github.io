@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../components/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Privacy Policy — eikopixel"
+  description="Privacy policy for www.eikopixel.org. This site does not use tracking or advertising cookies and does not sell personal data."
+>
+  <section class="container">
+    <header class="section-head">
+      <p class="eyebrow">Legal</p>
+      <h1>Privacy Policy</h1>
+      <p class="page-lede">
+        This website is operated by Ribose. This site does not use tracking or
+        advertising cookies and does not sell personal data.
+      </p>
+    </header>
+
+    <section class="legal-body">
+      <p>
+        Ribose's privacy policy, which applies to this website, is available at
+        <a href="https://www.ribose.com/privacy">https://www.ribose.com/privacy</a>.
+      </p>
+    </section>
+  </section>
+</BaseLayout>
+
+<style>
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+  .legal-body {
+    margin: 2.5rem 0 3rem;
+  }
+  .legal-body p {
+    color: var(--color-ink-muted);
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+  .legal-body a {
+    color: var(--color-ink-brand);
+  }
+</style>

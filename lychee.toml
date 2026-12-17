@@ -1,0 +1,17 @@
+# Lychee link-checker configuration.
+# Scans the built site (dist/) so every link users can reach is checked,
+# including the register URLs rendered as chips and matrix cells.
+
+cache = true
+max_cache_age = "1d"
+
+include = ["dist/**/*.html"]
+
+exclude = [
+  # The site's own origin is checked as local files; fetching canonicals of
+  # not-yet-published pages from production would always fail. The domain is
+  # registered and this site is served from it via GitHub Pages (see
+  # public/CNAME). The sibling site eikogram.org is live and is checked like
+  # any other external link.
+  '^https://(www\.)?eikopixel\.org',
+]

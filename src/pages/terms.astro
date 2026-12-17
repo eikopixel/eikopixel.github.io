@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../components/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Terms of Service — eikopixel"
+  description="Terms of service for www.eikopixel.org. Use of this website is governed by the Ribose Terms of Service."
+>
+  <section class="container">
+    <header class="section-head">
+      <p class="eyebrow">Legal</p>
+      <h1>Terms of Service</h1>
+      <p class="page-lede">
+        Your use of this website is governed by the Ribose Terms of Service,
+        available at
+        <a href="https://www.ribose.com/tos">https://www.ribose.com/tos</a>.
+      </p>
+    </header>
+
+    <section class="legal-body">
+      <p>
+        Site content is made available under the license stated in the site
+        footer and in the project repository.
+      </p>
+    </section>
+  </section>
+</BaseLayout>
+
+<style>
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+  .legal-body {
+    margin: 2.5rem 0 3rem;
+  }
+  .legal-body p {
+    color: var(--color-ink-muted);
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+</style>

@@ -1,0 +1,145 @@
+---
+import BaseLayout from '../../components/BaseLayout.astro';
+
+interface PostFrontmatter {
+  title: string;
+  date: string | Date;
+  description?: string;
+  draft?: boolean;
+}
+
+interface MarkdownModule {
+  url?: string;
+  frontmatter: PostFrontmatter;
+}
+
+const modules = import.meta.glob<MarkdownModule>('./*.md', { eager: true });
+
+const formatDate = (value: string | Date) =>
+  value instanceof Date ? value.toISOString().slice(0, 10) : String(value).slice(0, 10);
+
+const posts = Object.entries(modules)
+  .map(([file, mod]) => ({
+    url: mod.url ?? `/blog/${file.replace(/^\.\//, '').replace(/\.md$/, '')}/`,
+    title: mod.frontmatter.title,
+    date: formatDate(mod.frontmatter.date),
+    description: mod.frontmatter.description ?? '',
+    draft: Boolean(mod.frontmatter.draft),
+  }))
+  .filter((post) => !post.draft)
+  .sort((a, b) => b.date.localeCompare(a.date));
+---
+
+<BaseLayout
+  title="Blog — eikopixel"
+  description="News and updates from eikopixel."
+>
+  <section class="container">
+    <header class="page-head">
+      <p class="eyebrow">Blog</p>
+      <h1>
+        News &amp; updates
+        <a class="feed-link" href="/news-data/newsml.xml" aria-label="eikopixel feed (NewsML-G2)">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor">
+            <circle cx="5" cy="19" r="2.5" />
+            <path d="M4 10.5a9.5 9.5 0 0 1 9.5 9.5h-3A6.5 6.5 0 0 0 4 13.5v-3z" />
+            <path d="M4 4a16 16 0 0 1 16 16h-3A13 13 0 0 0 4 7V4z" />
+          </svg>
+        </a>
+      </h1>
+      <p class="lede">Updates from eikopixel.</p>
+    </header>
+
+    <ul class="post-list">
+      {posts.map((post) => (
+        <li class="post-card">
+          <a href={post.url}>
+            <time datetime={post.date}>{post.date}</time>
+            <h2>{post.title}</h2>
+            {post.description && <p>{post.description}</p>}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+</BaseLayout>
+
+<style>
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+  .page-head {
+    text-align: center;
+    margin: 4rem 0 2.5rem;
+  }
+  .page-head h1 {
+    margin: 0.6rem 0;
+    font-size: clamp(2rem, 4vw, 2.6rem);
+    letter-spacing: -0.02em;
+  }
+  .feed-link {
+    display: inline-flex;
+    vertical-align: middle;
+    margin-left: 0.5rem;
+    color: var(--color-ink-muted);
+    transition: color 0.15s ease;
+  }
+  .feed-link:hover {
+    color: var(--color-ink-brand);
+  }
+  .lede {
+    color: var(--color-ink-muted);
+    max-width: 600px;
+    margin: 0 auto;
+    font-size: 1.02rem;
+    line-height: 1.55;
+  }
+  .lede a {
+    color: var(--color-ink-brand);
+  }
+  .lede a:hover {
+    text-decoration: underline;
+  }
+  .lede code {
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+  }
+  .post-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 1.25rem;
+  }
+  .post-card a {
+    display: block;
+    background: var(--color-canvas-soft);
+    border: 1px solid var(--color-line);
+    border-radius: 14px;
+    padding: 1.4rem 1.5rem;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .post-card a:hover {
+    border-color: var(--color-ink-brand);
+    box-shadow: var(--shadow-card);
+  }
+  .post-card time {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--color-ink-muted);
+  }
+  .post-card h2 {
+    margin: 0.45rem 0 0.4rem;
+    font-size: 1.2rem;
+    letter-spacing: -0.01em;
+    color: var(--color-ink);
+  }
+  .post-card p {
+    margin: 0;
+    color: var(--color-ink-muted);
+    font-size: 0.94rem;
+    line-height: 1.55;
+  }
+</style>

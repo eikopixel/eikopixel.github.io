@@ -1,0 +1,225 @@
+---
+/**
+ * Hero — the eikopixel thesis.
+ *
+ * The format-free raster surface: one Surface that every format model
+ * projects into through ToSurface and FromSurface, with the shared LossReport.
+ * A field of pixels resolves in a ring pattern behind the headline
+ * (disabled under prefers-reduced-motion).
+ */
+
+const SIZE = 12;
+const GAP = 8;
+const STEP = SIZE + GAP;
+const COLS = 14;
+const ROWS = 8;
+const X0 = (560 - (COLS * STEP - GAP)) / 2;
+const Y0 = (300 - (ROWS * STEP - GAP)) / 2;
+const CX = (COLS - 1) / 2;
+const CY = (ROWS - 1) / 2;
+
+type PixelKind = 'core' | 'mid' | 'outer';
+
+const cells: { x: number; y: number; kind: PixelKind; delay: string }[] = [];
+for (let row = 0; row < ROWS; row++) {
+  for (let col = 0; col < COLS; col++) {
+    const dx = col - CX;
+    const dy = row - CY;
+    const distance = Math.hypot(dx, dy);
+    if (distance > 4.3) continue;
+    const kind: PixelKind = distance <= 1.2 ? 'core' : distance <= 2.6 ? 'mid' : 'outer';
+    cells.push({
+      x: X0 + col * STEP,
+      y: Y0 + row * STEP,
+      kind,
+      delay: `${(Math.round(distance * 10) / 10) * 0.12}s`,
+    });
+  }
+}
+---
+
+<section class="hero">
+  <div class="hero-grid dotgrid" aria-hidden="true"></div>
+  <svg class="hero-pixels" viewBox="0 0 560 300" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+    {cells.map((cell) => (
+      <rect
+        class:list={['px', `px-${cell.kind}`]}
+        x={cell.x}
+        y={cell.y}
+        width={SIZE}
+        height={SIZE}
+        rx="2"
+        style={`animation-delay: ${cell.delay}`}
+      ></rect>
+    ))}
+  </svg>
+
+  <div class="hero-inner">
+    <p class="eyebrow">eikopixel · the Eikogram Pixel Model</p>
+    <h1 class="hero-title">
+      One surface. Every raster format is a<br class="hero-br" />
+      <em>projection</em> away.
+    </h1>
+    <p class="hero-lede">
+      eikopixel is the format-free raster super-model: a pixel
+      <strong>Surface</strong> with width and height, stride, palette, colour
+      space and alpha, the <strong>ToSurface</strong> and
+      <strong>FromSurface</strong> projection traits, and the shared
+      <strong>LossReport</strong>.
+    </p>
+    <p class="hero-hub">
+      The crate declares no format-specific vocabulary and does no format I/O.
+      The format models own the formats and implement the traits; eikopixel
+      holds the surface they project into.
+    </p>
+
+    <div class="hero-formats" role="list" aria-label="Supported raster formats">
+      <span class="fmt-chip fmt-png" role="listitem">PNG</span>
+      <span class="fmt-link" aria-hidden="true">&#8596;</span>
+      <span class="fmt-chip fmt-dib" role="listitem">DIB</span>
+    </div>
+
+    <div class="hero-actions">
+      <a class="cta-primary" href="#model-flow">See the model flow</a>
+      <a class="cta-secondary" href="https://github.com/eikopixel" target="_blank" rel="noopener">
+        eikopixel on GitHub
+      </a>
+    </div>
+    <p class="hero-sibling">
+      Vector sibling:
+      <a href="https://www.eikogram.org/" target="_blank" rel="noopener">eikogram.org</a>
+      &mdash; the Eikogram Drawing Model.
+    </p>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    overflow: hidden;
+    padding: 6.5rem 1.5rem 5rem;
+    text-align: center;
+    isolation: isolate;
+  }
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, black 30%, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, black 30%, transparent 75%);
+  }
+  .hero-pixels {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    opacity: 0.55;
+  }
+  .px {
+    opacity: 0;
+    animation: pixel-in 0.5s ease forwards;
+  }
+  .px-core { fill: var(--color-ink-brand); }
+  .px-mid { fill: var(--color-fmt-dib); }
+  .px-outer { fill: var(--color-fmt-png); }
+  @keyframes pixel-in {
+    to { opacity: 0.7; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .px { animation: none; opacity: 0.7; }
+  }
+
+  .hero-inner {
+    max-width: 780px;
+    margin: 0 auto;
+  }
+  .hero-title {
+    margin: 0.9rem 0 1.2rem;
+    font-size: clamp(2.3rem, 6vw, 3.6rem);
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    font-weight: 750;
+  }
+  .hero-title em {
+    font-style: normal;
+    color: var(--color-ink-brand);
+  }
+  .hero-lede {
+    margin: 0 auto 0.8rem;
+    max-width: 620px;
+    font-size: 1.12rem;
+    line-height: 1.6;
+    color: var(--color-ink);
+  }
+  .hero-hub {
+    margin: 0 auto;
+    max-width: 600px;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--color-ink-muted);
+  }
+  .hero-formats {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    margin: 1.8rem 0 0.4rem;
+  }
+  .fmt-chip {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 0.35rem 0.8rem;
+    border-radius: 8px;
+    border: 1.5px solid currentColor;
+    background: var(--color-canvas);
+  }
+  .fmt-png { color: var(--color-fmt-png); }
+  .fmt-dib { color: var(--color-fmt-dib); }
+  .fmt-link {
+    color: var(--color-ink-muted);
+    font-size: 1rem;
+  }
+  .hero-actions {
+    display: inline-flex;
+    gap: 0.7rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 1.8rem;
+  }
+  .cta-primary, .cta-secondary {
+    display: inline-block;
+    padding: 0.65rem 1.3rem;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: transform 0.15s ease, background 0.15s ease;
+  }
+  .cta-primary {
+    background: var(--color-ink-brand);
+    color: #ffffff;
+  }
+  .cta-primary:hover { transform: translateY(-1px); }
+  .cta-secondary {
+    background: transparent;
+    color: var(--color-ink);
+    border: 1px solid var(--color-line);
+  }
+  .cta-secondary:hover { background: var(--color-canvas-soft); }
+  .hero-sibling {
+    margin: 1.1rem 0 0;
+    font-size: 0.9rem;
+    color: var(--color-ink-muted);
+  }
+  .hero-sibling a {
+    color: var(--color-ink-brand);
+    font-weight: 550;
+  }
+  .hero-sibling a:hover {
+    text-decoration: underline;
+  }
+  .hero-br { display: none; }
+  @media (min-width: 720px) {
+    .hero-br { display: inline; }
+  }
+</style>

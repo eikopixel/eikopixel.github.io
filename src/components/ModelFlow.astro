@@ -1,0 +1,284 @@
+---
+/**
+ * ModelFlow — the signature element.
+ *
+ * The raster model flow as a diagram: eikopixel, the Eikogram Pixel Model,
+ * sits at the centre as the format-free Surface. The format models
+ * claricle-png and claricle-dib hang off it as peers and project through the
+ * ToSurface and FromSurface traits; eikogram, the Eikogram Drawing Model, is
+ * the vector sibling beside it. Connector dashes march under animation,
+ * disabled for prefers-reduced-motion.
+ */
+---
+
+<section class="model-flow" id="model-flow">
+  <header class="flow-head">
+    <p class="eyebrow">The model flow</p>
+    <h2>eikopixel at the centre, formats as peers</h2>
+    <p class="flow-lede">
+      One raster surface. Every format model projects its pixels into
+      eikopixel through <code>ToSurface</code> and <code>FromSurface</code>, so
+      the surface stays format-free and the format models stay format-specific.
+    </p>
+  </header>
+
+  <figure class="flow-figure">
+    <svg
+      class="flow-svg"
+      viewBox="0 0 920 470"
+      role="img"
+      aria-labelledby="flow-title flow-desc"
+      preserveAspectRatio="xMidYMid meet"
+    >
+      <title id="flow-title">The eikopixel model flow</title>
+      <desc id="flow-desc">
+        The eikopixel raster super-model sits at the centre with its Surface,
+        ToSurface and FromSurface traits, and shared LossReport. The
+        claricle-png and claricle-dib format models each project into it. The
+        vector sibling eikogram stands alongside.
+      </desc>
+
+      <defs>
+        <pattern id="flow-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+          <circle cx="1" cy="1" r="1" class="grid-dot"></circle>
+        </pattern>
+        <marker id="head-png" viewBox="0 0 10 10" refX="9" refY="5"
+          markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 0 L 10 5 L 0 10 z" class="head head-png"></path>
+        </marker>
+        <marker id="head-dib" viewBox="0 0 10 10" refX="9" refY="5"
+          markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 0 L 10 5 L 0 10 z" class="head head-dib"></path>
+        </marker>
+      </defs>
+
+      <rect class="flow-canvas" x="0" y="0" width="920" height="470" rx="18"></rect>
+      <rect class="flow-grid-layer" x="0" y="0" width="920" height="470" rx="18" fill="url(#flow-grid)"></rect>
+
+      <!-- projection wires: neutral base + coloured marching-dash overlay -->
+      <g class="connectors">
+        <path class="wire" d="M 230 108 C 290 108, 308 155, 338 184"
+          marker-start="url(#head-png)" marker-end="url(#head-png)"></path>
+        <path class="wire-flow wire-flow-png" d="M 230 108 C 290 108, 308 155, 338 184"></path>
+
+        <path class="wire" d="M 230 362 C 290 362, 308 305, 338 258"
+          marker-start="url(#head-dib)" marker-end="url(#head-dib)"></path>
+        <path class="wire-flow wire-flow-dib" d="M 230 362 C 290 362, 308 305, 338 258"></path>
+
+        <!-- sibling relation: a quiet line to the vector super-model -->
+        <path class="wire wire-sibling" d="M 580 216 L 700 216"></path>
+      </g>
+
+      <!-- wire labels -->
+      <g class="wire-labels">
+        <text class="wire-label label-png" x="293" y="130">projection</text>
+        <text class="wire-label label-dib" x="293" y="322">projection</text>
+        <text class="wire-label label-sibling" x="640" y="208">sibling</text>
+      </g>
+
+      <!-- claricle-png format model node -->
+      <g class="node node-png">
+        <rect x="60" y="64" width="170" height="88" rx="12"></rect>
+        <text class="node-title" x="145" y="100">claricle-png</text>
+        <text class="node-sub" x="145" y="118">PNG chunk-tree model</text>
+        <g class="node-glyph">
+          <line x1="108" y1="136" x2="182" y2="136"></line>
+          <line x1="116" y1="143" x2="174" y2="143"></line>
+        </g>
+      </g>
+
+      <!-- claricle-dib format model node -->
+      <g class="node node-dib">
+        <rect x="60" y="318" width="170" height="88" rx="12"></rect>
+        <text class="node-title" x="145" y="354">claricle-dib</text>
+        <text class="node-sub" x="145" y="372">Windows DIB model</text>
+        <g class="node-glyph">
+          <line x1="108" y1="388" x2="182" y2="388"></line>
+          <line x1="116" y1="395" x2="174" y2="395"></line>
+        </g>
+      </g>
+
+      <!-- eikopixel raster super-model node -->
+      <g class="node node-hub">
+        <rect x="340" y="146" width="240" height="140" rx="18"></rect>
+        <text class="hub-title" x="460" y="190">eikopixel</text>
+        <text class="node-sub" x="460" y="208">the raster super-model</text>
+        <text class="node-sub" x="460" y="225">Surface &middot; ToSurface / FromSurface</text>
+        <text class="node-sub" x="460" y="242">shared LossReport</text>
+        <g class="pixel-glyph">
+          <rect x="429" y="256" width="7" height="7"></rect>
+          <rect x="440" y="256" width="7" height="7"></rect>
+          <rect x="451" y="256" width="7" height="7"></rect>
+          <rect x="462" y="256" width="7" height="7"></rect>
+          <rect x="473" y="256" width="7" height="7"></rect>
+          <rect x="484" y="256" width="7" height="7"></rect>
+        </g>
+      </g>
+
+      <!-- eikogram vector super-model (sibling) -->
+      <g class="node node-sibling">
+        <rect x="700" y="160" width="170" height="112" rx="12"></rect>
+        <text class="node-title" x="785" y="198">eikogram</text>
+        <text class="node-sub" x="785" y="218">vector super-model</text>
+        <text class="node-sub" x="785" y="234">Eikogram Drawing Model</text>
+      </g>
+    </svg>
+    <figcaption class="flow-caption">
+      Formats project <strong>through the super-model</strong> &mdash;
+      <code>claricle-png</code> and <code>claricle-dib</code> implement
+      <code>ToSurface</code> and <code>FromSurface</code> against the
+      <code>eikopixel</code> <code>Surface</code>, losses are reported through
+      the shared <code>LossReport</code>, and <code>eikogram</code> is the
+      vector sibling. The <code>claricle</code> hub and tool is the home of
+      the package map.
+    </figcaption>
+  </figure>
+</section>
+
+<style>
+  .model-flow {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 4.5rem 1.5rem 1rem;
+  }
+  .flow-head {
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+  .flow-head h2 {
+    margin: 0.5rem 0;
+    font-size: clamp(1.8rem, 3.5vw, 2.4rem);
+    letter-spacing: -0.015em;
+  }
+  .flow-lede {
+    color: var(--color-ink-muted);
+    max-width: 620px;
+    margin: 0 auto;
+    font-size: 1.05rem;
+    line-height: 1.55;
+  }
+  .flow-figure {
+    margin: 0;
+  }
+  .flow-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .flow-canvas {
+    fill: var(--color-canvas-soft);
+  }
+  .grid-dot {
+    fill: var(--color-ink);
+    opacity: 0.08;
+  }
+  .flow-grid-layer {
+    fill: url(#flow-grid);
+  }
+
+  .wire {
+    fill: none;
+    stroke: var(--color-line);
+    stroke-width: 2;
+  }
+  .wire-sibling {
+    stroke-dasharray: 3 7;
+  }
+  .wire-flow {
+    fill: none;
+    stroke-width: 2;
+    stroke-dasharray: 6 10;
+    stroke-linecap: round;
+    animation: flow-march 1.3s linear infinite;
+  }
+  .wire-flow-png { stroke: var(--color-fmt-png); }
+  .wire-flow-dib { stroke: var(--color-fmt-dib); }
+
+  .head-png { fill: var(--color-fmt-png); }
+  .head-dib { fill: var(--color-fmt-dib); }
+
+  @keyframes flow-march {
+    to { stroke-dashoffset: -32; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .wire-flow { animation: none; }
+  }
+
+  .wire-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    text-anchor: middle;
+    fill: var(--color-ink-muted);
+    paint-order: stroke;
+    stroke: var(--color-canvas-soft);
+    stroke-width: 5;
+    stroke-linejoin: round;
+  }
+  .label-png { fill: var(--color-fmt-png); }
+  .label-dib { fill: var(--color-fmt-dib); }
+
+  .node rect:first-child {
+    fill: var(--color-canvas);
+    stroke: var(--color-line);
+    stroke-width: 1.5;
+  }
+  .node-png rect:first-child     { stroke: var(--color-fmt-png); }
+  .node-dib rect:first-child     { stroke: var(--color-fmt-dib); }
+  .node-sibling rect:first-child {
+    stroke: var(--color-ink-muted);
+    stroke-dasharray: 4 4;
+  }
+  .node-hub rect:first-child {
+    stroke: var(--color-ink-brand);
+    stroke-width: 2;
+  }
+
+  .node-title,
+  .hub-title,
+  .node-sub {
+    font-family: var(--font-sans);
+    text-anchor: middle;
+  }
+  .node-title {
+    font-size: 15px;
+    font-weight: 600;
+    fill: var(--color-ink);
+  }
+  .hub-title {
+    font-size: 26px;
+    font-weight: 750;
+    fill: var(--color-ink-brand);
+    letter-spacing: 0.04em;
+  }
+  .node-sub {
+    font-size: 11.5px;
+    fill: var(--color-ink-muted);
+  }
+
+  .node-glyph line {
+    stroke: var(--color-line);
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
+  .pixel-glyph rect {
+    fill: color-mix(in srgb, var(--color-ink-brand) 55%, transparent);
+  }
+
+  .flow-caption {
+    margin: 0.9rem auto 0;
+    max-width: 640px;
+    text-align: center;
+    font-size: 0.88rem;
+    color: var(--color-ink-muted);
+    line-height: 1.55;
+  }
+  .flow-caption code {
+    font-family: var(--font-mono);
+    font-size: 0.85em;
+    background: var(--color-canvas);
+    border: 1px solid var(--color-line);
+    border-radius: 4px;
+    padding: 0.05rem 0.3rem;
+  }
+</style>

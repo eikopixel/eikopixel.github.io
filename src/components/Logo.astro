@@ -1,0 +1,47 @@
+---
+/**
+ * Logo — a three-by-three pixel grid with the centre pixel highlighted: the
+ * eikopixel mark. The grid is the Surface; the pixels are what a format
+ * model projects into it.
+ */
+interface Props {
+  size?: number;
+}
+const { size = 32 } = Astro.props;
+---
+
+<svg
+  class="brand-logo"
+  width={size}
+  height={size}
+  viewBox="0 0 64 64"
+  role="img"
+  aria-label="eikopixel logo"
+>
+  <rect x="2" y="2" width="60" height="60" rx="14" class="logo-plate"></rect>
+  <rect class="logo-pixel" x="11" y="11" width="10" height="10" rx="2"></rect>
+  <rect class="logo-pixel" x="25" y="11" width="10" height="10" rx="2"></rect>
+  <rect class="logo-pixel" x="39" y="11" width="10" height="10" rx="2"></rect>
+  <rect class="logo-pixel" x="11" y="25" width="10" height="10" rx="2"></rect>
+  <rect class="logo-pixel logo-pixel-alt" x="25" y="25" width="10" height="10" rx="2"></rect>
+  <rect class="logo-pixel" x="39" y="25" width="10" height="10" rx="2"></rect>
+  <rect class="logo-pixel" x="11" y="39" width="10" height="10" rx="2"></rect>
+  <rect class="logo-pixel" x="25" y="39" width="10" height="10" rx="2"></rect>
+  <rect class="logo-pixel" x="39" y="39" width="10" height="10" rx="2"></rect>
+</svg>
+
+<style>
+  .brand-logo {
+    display: inline-flex;
+    flex-shrink: 0;
+  }
+  .logo-plate {
+    fill: var(--color-ink-brand);
+  }
+  .logo-pixel {
+    fill: #ffffff;
+  }
+  .logo-pixel-alt {
+    fill: #f7bc68;
+  }
+</style>

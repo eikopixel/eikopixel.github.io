@@ -1,0 +1,5 @@
+id: eikopixel
+name: Eikopixel
+base: https://www.eikopixel.org
+contentDir: src/pages/blog
+outDir: dist/news-data

@@ -1,0 +1,110 @@
+---
+import BaseLayout from '../components/BaseLayout.astro';
+
+const waypoints = [
+  { href: '/projects/', label: 'Projects', blurb: 'The raster super-model and the format models in the register.' },
+  { href: '/guide/', label: 'Guide', blurb: 'The Surface, the projection traits, and getting started.' },
+  { href: '/about', label: 'About', blurb: 'What eikopixel is, and the boundary it holds.' },
+  { href: '/blog/', label: 'Blog', blurb: 'News and updates from the project.' },
+];
+---
+
+<BaseLayout
+  title="Page not found — eikopixel"
+  description="The page you asked for is not part of the eikopixel site."
+  noindex
+>
+  <section class="container" data-pagefind-ignore>
+    <header class="page-head">
+      <p class="eyebrow">Error 404</p>
+      <h1>Nothing projected at this address</h1>
+      <p class="lede">
+        The page you asked for is not here. The link may be stale, or the
+        address may be mistyped.
+      </p>
+    </header>
+
+    <ul class="waypoints">
+      {
+        waypoints.map((waypoint) => (
+          <li>
+            <a href={waypoint.href}>
+              <h2>{waypoint.label}</h2>
+              <p>{waypoint.blurb}</p>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <p class="home-link">
+      <a href="/">Back to the start</a>
+    </p>
+  </section>
+</BaseLayout>
+
+<style>
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+  .page-head {
+    text-align: center;
+    margin: 4rem 0 2.5rem;
+  }
+  .page-head h1 {
+    margin: 0.6rem 0;
+    font-size: clamp(2rem, 4vw, 2.6rem);
+    letter-spacing: -0.02em;
+  }
+  .lede {
+    color: var(--color-ink-muted);
+    max-width: 600px;
+    margin: 0 auto;
+    font-size: 1.02rem;
+    line-height: 1.55;
+  }
+  .waypoints {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 1.25rem;
+  }
+  .waypoints a {
+    display: block;
+    background: var(--color-canvas-soft);
+    border: 1px solid var(--color-line);
+    border-radius: 14px;
+    padding: 1.4rem 1.5rem;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .waypoints a:hover {
+    border-color: var(--color-ink-brand);
+    box-shadow: var(--shadow-card);
+  }
+  .waypoints h2 {
+    margin: 0;
+    font-size: 1.2rem;
+    letter-spacing: -0.01em;
+    color: var(--color-ink);
+  }
+  .waypoints p {
+    margin: 0.35rem 0 0;
+    color: var(--color-ink-muted);
+    font-size: 0.94rem;
+    line-height: 1.55;
+  }
+  .home-link {
+    margin: 2.5rem 0 0;
+    text-align: center;
+    font-size: 0.95rem;
+  }
+  .home-link a {
+    color: var(--color-ink-brand);
+  }
+  .home-link a:hover {
+    text-decoration: underline;
+  }
+</style>

@@ -1,0 +1,279 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+
+@theme {
+  --font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    "Liberation Mono", "Courier New", monospace;
+
+  /* eikopixel: ink on plotting paper. The super-model token is the plate; the
+     format tokens carry the per-format colours used by the model-flow diagram. */
+  --color-ink-brand: #4340c8;
+  --color-ink-brand-deep: #2e2c96;
+
+  --color-fmt-emf: #3d7fd9;
+  --color-fmt-svg: #7a5cd6;
+  --color-fmt-png: #d9962b;
+  --color-fmt-dib: #3d7fd9;
+  --color-fmt-raster: #2f9e6e;
+
+  --color-canvas: #fbfbfd;
+  --color-canvas-soft: #f3f3f9;
+  --color-ink: #17171f;
+  --color-ink-muted: #62626e;
+  --color-line: #e4e4ee;
+
+  --shadow-card: 0 1px 3px rgba(23, 23, 31, 0.05), 0 4px 12px rgba(23, 23, 31, 0.05);
+  --shadow-card-hover: 0 2px 6px rgba(23, 23, 31, 0.08), 0 8px 24px rgba(23, 23, 31, 0.1);
+}
+
+/*
+  Dark mode is reached two ways: the system preference, and a manual choice
+  held in [data-theme]. The two blocks carry the same tokens on purpose — a
+  media query cannot be switched on by an attribute, and an attribute cannot
+  express "system says dark and the visitor has not overridden it".
+*/
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --color-canvas: #0e0e15;
+    --color-canvas-soft: #17171f;
+    --color-ink: #ededf4;
+    --color-ink-muted: #9c9cab;
+    --color-line: #272736;
+
+    --color-ink-brand: #8683f0;
+    --color-ink-brand-deep: #a5a3f5;
+
+    --color-fmt-emf: #6ea3ec;
+    --color-fmt-svg: #a58ae8;
+    --color-fmt-png: #e8b055;
+    --color-fmt-dib: #6ea3ec;
+    --color-fmt-raster: #5cbf8e;
+
+    --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.35), 0 4px 12px rgba(0, 0, 0, 0.4);
+    --shadow-card-hover: 0 2px 6px rgba(0, 0, 0, 0.45), 0 8px 24px rgba(0, 0, 0, 0.5);
+  }
+}
+
+[data-theme='dark'] {
+  --color-canvas: #0e0e15;
+  --color-canvas-soft: #17171f;
+  --color-ink: #ededf4;
+  --color-ink-muted: #9c9cab;
+  --color-line: #272736;
+
+  --color-ink-brand: #8683f0;
+  --color-ink-brand-deep: #a5a3f5;
+
+  --color-fmt-emf: #6ea3ec;
+  --color-fmt-svg: #a58ae8;
+  --color-fmt-png: #e8b055;
+  --color-fmt-dib: #6ea3ec;
+  --color-fmt-raster: #5cbf8e;
+
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.35), 0 4px 12px rgba(0, 0, 0, 0.4);
+  --shadow-card-hover: 0 2px 6px rgba(0, 0, 0, 0.45), 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+
+html {
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--color-ink);
+  font-weight: 650;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(1.9rem, 4vw, 2.6rem);
+  margin: 0 0 0.6em;
+}
+
+h2 {
+  font-size: 1.45rem;
+  margin: 2.2em 0 0.7em;
+}
+
+h3 {
+  font-size: 1.15rem;
+  margin: 1.8em 0 0.6em;
+}
+
+h4,
+h5,
+h6 {
+  font-size: 1rem;
+  margin: 1.5em 0 0.5em;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-ink-brand);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--color-ink-brand) 22%, transparent);
+}
+
+/* Drawing-paper dot grid, used behind the hero and the model flow. */
+.dotgrid {
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--color-ink) 9%, transparent) 1px,
+    transparent 1px
+  );
+  background-size: 22px 22px;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--color-ink-brand);
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  padding: 0.5rem 1rem;
+  background: var(--color-ink);
+  color: var(--color-canvas);
+  border-radius: 0 0 6px 0;
+}
+.skip-link:focus {
+  left: 0;
+}
+
+/* Long-form prose: the single source of truth for rendered markdown
+   (blog post bodies, guide pages). */
+.prose {
+  font-size: 1.02rem;
+  line-height: 1.7;
+  color: var(--color-ink);
+}
+.prose h2 {
+  margin: 2.4rem 0 0.8rem;
+  font-size: 1.4rem;
+  letter-spacing: -0.015em;
+}
+.prose h3 {
+  margin: 1.9rem 0 0.6rem;
+  font-size: 1.12rem;
+}
+.prose h4,
+.prose h5,
+.prose h6 {
+  margin: 1.5rem 0 0.5rem;
+  font-size: 1rem;
+}
+.prose p {
+  margin: 0 0 1.25rem;
+}
+.prose a {
+  color: var(--color-ink-brand);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.prose ul,
+.prose ol {
+  margin: 0 0 1.25rem;
+  padding-left: 1.4rem;
+}
+.prose li {
+  margin: 0.35rem 0;
+}
+.prose blockquote {
+  margin: 1.2rem 0;
+  padding: 0.3rem 1.2rem;
+  border-left: 3px solid var(--color-ink-brand);
+  color: var(--color-ink-muted);
+}
+.prose code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: var(--color-canvas-soft);
+  padding: 0.12rem 0.4rem;
+  border-radius: 4px;
+  border: 1px solid var(--color-line);
+}
+.prose pre {
+  margin: 1.25rem 0;
+  padding: 1rem 1.2rem;
+  background: var(--color-canvas-soft);
+  border: 1px solid var(--color-line);
+  border-radius: 10px;
+  overflow-x: auto;
+  line-height: 1.5;
+}
+.prose pre code {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 0.85em;
+}
+.prose img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+.prose hr {
+  margin: 2rem 0;
+  border: none;
+  border-top: 1px solid var(--color-line);
+}
+.prose table {
+  width: 100%;
+  margin: 1.25rem 0;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+.prose th,
+.prose td {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--color-line);
+  text-align: left;
+}
+.prose th {
+  background: var(--color-canvas-soft);
+  font-weight: 600;
+}

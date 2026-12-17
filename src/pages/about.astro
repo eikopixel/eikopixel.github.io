@@ -1,0 +1,389 @@
+---
+import BaseLayout from '../components/BaseLayout.astro';
+import { PROJECTS, ROLE_ORDER, ROLE_META, type Format } from '../data/projects';
+
+const FORMATS: Format[] = ['PNG', 'DIB'];
+
+const FORMAT_TOKEN: Partial<Record<Format, string>> = {
+  PNG: 'var(--color-fmt-png)',
+  DIB: 'var(--color-fmt-dib)',
+};
+
+const provider = (format: Format, role: (typeof ROLE_ORDER)[number]) =>
+  PROJECTS.filter((p) => p.role === role && p.syntaxes.includes(format));
+
+const rows = FORMATS.map((format) => ({
+  format,
+  cells: ROLE_ORDER.map((role) => ({
+    role,
+    projects: provider(format, role),
+  })),
+}));
+
+const PILLARS = [
+  {
+    label: 'Model',
+    body: 'The raster super-model, the Eikogram Pixel Model, is eikopixel. It defines the format-free raster Surface, which carries a pixel buffer together with its width and height, its stride, its palette, its colour space and its alpha, and it defines the ToSurface and FromSurface projection traits with the shared LossReport. The crate declares no format-specific vocabulary and does no format I/O.',
+  },
+  {
+    label: 'Implementors',
+    body: 'A format model implements the traits in its own crate. claricle-png is the Claricle PNG chunk-tree model, with strict decode, a pixel surface and a byte-faithful serializer, published on crates.io at 0.2.0. claricle-dib is the Claricle Windows DIB model, with its header zoo, pixel decode and serializer, published on crates.io at 0.1.0. Both crates are published from the claricle/emf repository, and eikopixel itself is published on crates.io at 0.1.0.',
+  },
+  {
+    label: 'Boundaries',
+    body: 'eikopixel declares no format-specific vocabulary and does no format I/O. The format vocabulary and the bytes remain in the format crates; the super-model holds the Surface and the projection traits, and the shared LossReport records the losses a projection incurred. The matrix below states, for each raster syntax and each role, which project of the register provides it.',
+  },
+  {
+    label: 'Sibling',
+    body: 'eikogram is the vector super-model, the Eikogram Drawing Model, and eikopixel is its raster peer: eikogram holds the drawing model and eikopixel holds the pixel surface. The vector sibling has its own site at eikogram.org, and the hub and tool of the package map is claricle at github.com/claricle.',
+  },
+];
+---
+
+<BaseLayout
+  title="About — eikopixel"
+  description="eikopixel is the Eikogram Pixel Model, the format-free raster super-model: a pixel Surface with width and height, stride, palette, colour space and alpha, the ToSurface and FromSurface projection traits, and the shared LossReport."
+>
+  <section class="container">
+    <header class="section-head">
+      <p class="eyebrow">About</p>
+      <h1>About eikopixel</h1>
+      <p class="page-lede">
+        eikopixel is the Eikogram Pixel Model: the format-free raster
+        super-model in which a raster format's pixels are projected onto one
+        Surface. The crate declares no format-specific vocabulary and does no
+        format I/O; the format models implement its projection traits in their
+        own crates.
+      </p>
+    </header>
+
+    <div class="pillars">
+      {PILLARS.map((pillar) => (
+        <section class="pillar">
+          <h2 class="pillar-label">{pillar.label}</h2>
+          <p>{pillar.body}</p>
+        </section>
+      ))}
+    </div>
+  </section>
+
+  <section class="container">
+    <h2 class="matrix-title">The syntax matrix</h2>
+    <p class="matrix-lede">
+      Every cell is drawn from the project register: each project states the
+      syntaxes it supports, and the matrix crosses those statements with the
+      role the project plays in the model flow.
+    </p>
+    <div class="matrix-scroll">
+      <table class="matrix">
+        <caption class="sr-only">
+          Syntax support by role: which eikopixel project provides each
+          capability for each raster syntax.
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">Syntax</th>
+            {ROLE_ORDER.map((role) => (
+              <th scope="col">{ROLE_META[role].label}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((row) => (
+            <tr>
+              <th scope="row" style={`--fmt: ${FORMAT_TOKEN[row.format] ?? 'var(--color-ink-muted)'}`}>
+                {row.format}
+              </th>
+              {row.cells.map((cell) => (
+                <td>
+                  {cell.projects.map((p) => (
+                    <a class="chip" href={p.github} rel="noopener" target="_blank">{p.name}</a>
+                  ))}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <ul class="legend">
+      <li><strong>Released</strong> means published on crates.io; the project grid links each published crate.</li>
+      <li><strong>Format models</strong> implement the ToSurface and FromSurface traits in their own crates and own their format's bytes.</li>
+      <li><strong>The super-model</strong> declares no format-specific vocabulary and does no format I/O.</li>
+    </ul>
+    <p class="matrix-more">
+      The full register, with status and links for every project, is on the
+      <a href="/projects/">projects page</a>.
+    </p>
+    <p class="matrix-more">
+      The sibling vector model and its runtimes are at
+      <a href="https://www.eikogram.org/" rel="noopener" target="_blank">eikogram.org</a>.
+    </p>
+  </section>
+
+  <section class="container">
+    <h2 class="lineage-title">Lineage and identity</h2>
+    <p class="lineage-body">
+      eikopixel is maintained by Ribose Inc. The crates live in the
+      <a href="https://github.com/claricle" rel="noopener" target="_blank">claricle</a>
+      organisation on GitHub, and the
+      <a href="https://github.com/eikopixel" rel="noopener" target="_blank">eikopixel</a>
+      organisation carries the raster super-model's home and this site. The
+      hub and tool of the package map is
+      <a href="https://github.com/claricle" rel="noopener" target="_blank">claricle</a>,
+      and the vector sibling is
+      <a href="https://www.eikogram.org/" rel="noopener" target="_blank">eikogram</a>.
+    </p>
+    <div class="h-card">
+      <img class="u-logo" src="/favicon.svg" width="26" height="26" alt="" />
+      <div>
+        <a class="p-name u-url" href="https://www.eikopixel.org/">eikopixel</a>
+        <p class="p-role">The Eikogram Pixel Model: the format-free raster super-model.</p>
+        <p class="p-org">
+          Maintained by <a class="u-url" href="https://www.ribose.com/" rel="noopener" target="_blank">Ribose Inc.</a>
+        </p>
+      </div>
+    </div>
+    <div class="start-row">
+      <a class="start-link" href="/#quickstart">Get started</a>
+      <a class="start-link" href="/projects/">Browse the register</a>
+      <a class="start-link" href="/guide/">Read the guide</a>
+      <a class="start-link" href="/blog/">Read the blog</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .container {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+  .section-head {
+    text-align: center;
+    margin: 4rem 0 3rem;
+  }
+  .section-head h1 {
+    margin: 0.5rem 0;
+  }
+  .page-lede {
+    margin: 0 auto;
+    max-width: 640px;
+    color: var(--color-ink-muted);
+    line-height: 1.6;
+  }
+  .pillars {
+    display: grid;
+    gap: 0;
+    margin: 0 0 4rem;
+    border-top: 1px solid var(--color-line);
+  }
+  .pillar {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 2rem;
+    padding: 2rem 0;
+    border-bottom: 1px solid var(--color-line);
+  }
+  .pillar-label {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--color-ink-brand);
+    line-height: 1.4;
+  }
+  .pillar p {
+    margin: 0;
+    line-height: 1.65;
+    max-width: 64ch;
+  }
+  .matrix-title {
+    margin: 0 0 0.5rem;
+  }
+  .matrix-lede {
+    margin: 0 0 1.5rem;
+    color: var(--color-ink-muted);
+    max-width: 60ch;
+    line-height: 1.6;
+  }
+  .matrix-scroll {
+    overflow-x: auto;
+    border: 1px solid var(--color-line);
+    border-radius: 14px;
+    background: var(--color-canvas-soft);
+  }
+  .matrix {
+    width: 100%;
+    min-width: 680px;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+  }
+  .matrix thead th {
+    padding: 0.8rem 0.9rem;
+    text-align: left;
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-ink-muted);
+    border-bottom: 1px solid var(--color-line);
+  }
+  .matrix tbody th,
+  .matrix tbody td {
+    padding: 0.55rem 0.9rem;
+    border-bottom: 1px solid var(--color-line);
+    text-align: left;
+    vertical-align: middle;
+  }
+  .matrix tbody tr:last-child th,
+  .matrix tbody tr:last-child td {
+    border-bottom: none;
+  }
+  .matrix tbody tr {
+    transition: background 0.15s ease;
+  }
+  .matrix tbody tr:hover {
+    background: color-mix(in srgb, var(--color-ink-brand) 5%, transparent);
+  }
+  .matrix tbody th {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .matrix tbody th::before {
+    content: '';
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-right: 0.6rem;
+    border-radius: 2px;
+    background: var(--fmt, var(--color-ink-muted));
+    vertical-align: baseline;
+  }
+  .matrix tbody td {
+    white-space: nowrap;
+  }
+  .chip {
+    display: inline-block;
+    margin: 0.12rem 0.3rem 0.12rem 0;
+    padding: 0.14rem 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    border-radius: 999px;
+    border: 1px solid var(--color-line);
+    background: var(--color-canvas);
+    color: var(--color-ink-muted);
+    transition: color 0.15s ease, border-color 0.15s ease;
+  }
+  .chip:hover {
+    color: var(--color-ink-brand);
+    border-color: color-mix(in srgb, var(--color-ink-brand) 45%, var(--color-line));
+  }
+  .legend {
+    list-style: none;
+    margin: 1.25rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 0.4rem;
+    color: var(--color-ink-muted);
+    font-size: 0.88rem;
+    line-height: 1.55;
+  }
+  .legend strong {
+    color: var(--color-ink);
+    font-weight: 600;
+  }
+  .matrix-more {
+    margin: 1rem 0 0;
+    font-size: 0.9rem;
+  }
+  .matrix-more a {
+    color: var(--color-ink-brand);
+    font-weight: 550;
+  }
+  .matrix-more a:hover {
+    text-decoration: underline;
+  }
+  .lineage-title {
+    margin: 4rem 0 0.5rem;
+  }
+  .lineage-body {
+    margin: 0 0 1.5rem;
+    line-height: 1.65;
+    max-width: 64ch;
+  }
+  .lineage-body a {
+    color: var(--color-ink-brand);
+    font-weight: 550;
+  }
+  .lineage-body a:hover {
+    text-decoration: underline;
+  }
+  .h-card {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: 0.9rem;
+    padding: 1.1rem 1.3rem;
+    border: 1px solid var(--color-line);
+    border-radius: 14px;
+    background: var(--color-canvas-soft);
+  }
+  .h-card .u-logo {
+    border-radius: 6px;
+    margin-top: 0.15rem;
+  }
+  .h-card .p-name {
+    font-weight: 650;
+    letter-spacing: -0.01em;
+  }
+  .h-card .p-role {
+    margin: 0.25rem 0;
+    color: var(--color-ink-muted);
+    font-size: 0.9rem;
+  }
+  .h-card .p-org {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--color-ink-muted);
+  }
+  .h-card .p-org a,
+  .h-card .p-name {
+    color: var(--color-ink);
+  }
+  .h-card .p-org a:hover {
+    color: var(--color-ink-brand);
+  }
+  .start-row {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+    margin: 2rem 0 5rem;
+  }
+  .start-link {
+    display: inline-block;
+    padding: 0.55rem 1.2rem;
+    border-radius: 999px;
+    border: 1px solid var(--color-line);
+    font-weight: 600;
+    font-size: 0.92rem;
+    transition: background 0.15s ease, transform 0.15s ease;
+  }
+  .start-link:hover {
+    background: var(--color-canvas-soft);
+    transform: translateY(-1px);
+  }
+  @media (max-width: 720px) {
+    .pillar {
+      grid-template-columns: 1fr;
+      gap: 0.6rem;
+      padding: 1.6rem 0;
+    }
+    .section-head {
+      margin: 3rem 0 2.5rem;
+    }
+  }
+</style>

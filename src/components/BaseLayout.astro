@@ -1,0 +1,79 @@
+---
+import '../styles/brand.css';
+import Nav from './Nav.astro';
+import Footer from './Footer.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** Error pages carry no canonical and stay out of the index. */
+  noindex?: boolean;
+}
+
+const {
+  title = 'eikopixel — the Eikogram Pixel Model',
+  description =
+    'eikopixel is the format-free raster super-model: the Eikogram Pixel Model — a pixel Surface, the ToSurface and FromSurface projection traits, and the shared LossReport.',
+  noindex = false,
+} = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#4340c8" />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title="eikopixel"
+      href={new URL('rss.xml', Astro.site)}
+    />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <script is:inline>
+      (function () {
+        try {
+          const stored = localStorage.getItem('eikopixel-theme');
+          if (stored === 'dark' || stored === 'light') {
+            document.documentElement.setAttribute('data-theme', stored);
+          }
+        } catch {
+          /* localStorage unavailable; the system preference applies via CSS */
+        }
+      })();
+    </script>
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="eikopixel" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {!noindex && <meta property="og:url" content={canonical} />}
+    <meta name="twitter:card" content="summary" />
+    <meta name="generator" content={Astro.generator} />
+    <script type="application/ld+json" set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'Organization',
+      name: 'eikopixel',
+      url: Astro.site?.toString(),
+      logo: Astro.site ? new URL('/favicon.svg', Astro.site).toString() : undefined,
+      description: 'The Eikogram Pixel Model: the format-free raster surface and its projection traits.',
+      parentOrganization: { '@type': 'Organization', name: 'Ribose Inc.', url: 'https://www.ribose.com/' },
+    })} />
+  </head>
+  <body>
+    <a href="#main" class="skip-link">Skip to content</a>
+    <Nav />
+    <main id="main" data-pagefind-body>
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

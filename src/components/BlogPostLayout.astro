@@ -1,0 +1,89 @@
+---
+import BaseLayout from './BaseLayout.astro';
+
+interface Frontmatter {
+  title: string;
+  date: string | Date;
+  description?: string;
+  authors?: string[];
+}
+
+interface Props {
+  frontmatter: Frontmatter;
+}
+
+const { frontmatter } = Astro.props;
+const dateStr =
+  frontmatter.date instanceof Date
+    ? frontmatter.date.toISOString().slice(0, 10)
+    : String(frontmatter.date).slice(0, 10);
+---
+
+<BaseLayout
+  title={`${frontmatter.title} — eikopixel`}
+  description={frontmatter.description}
+>
+  <article class="container post">
+    <p class="back-link">
+      <a href="/blog/">&larr; All posts</a>
+    </p>
+    <header class="post-head">
+      <div class="post-meta">
+        <time datetime={dateStr}>{dateStr}</time>
+        {frontmatter.authors?.length && (
+          <span> &middot; {frontmatter.authors.join(', ')}</span>
+        )}
+      </div>
+      <h1>{frontmatter.title}</h1>
+      {frontmatter.description && <p class="lede">{frontmatter.description}</p>}
+    </header>
+    <div class="post-body prose">
+      <slot />
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .container {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+  .post {
+    margin-top: 3rem;
+  }
+  .back-link {
+    margin: 0 0 1.5rem;
+    font-size: 0.9rem;
+  }
+  .back-link a {
+    color: var(--color-ink-muted);
+    transition: color 0.15s ease;
+  }
+  .back-link a:hover {
+    color: var(--color-ink-brand);
+  }
+  .post-head {
+    padding-bottom: 1.75rem;
+    border-bottom: 1px solid var(--color-line);
+    margin-bottom: 2rem;
+  }
+  .post-meta {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    color: var(--color-ink-muted);
+    margin-bottom: 0.65rem;
+  }
+  .post-head h1 {
+    margin: 0 0 0.75rem;
+    font-size: clamp(1.75rem, 3.5vw, 2.35rem);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+  .lede {
+    margin: 0;
+    color: var(--color-ink-muted);
+    font-size: 1.05rem;
+    line-height: 1.55;
+  }
+</style>
