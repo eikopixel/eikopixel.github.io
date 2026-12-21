@@ -4,7 +4,7 @@
  *
  * The raster model flow as a diagram: eikopixel, the Eikogram Pixel Model,
  * sits at the centre as the format-free Surface. The format models
- * claricle-png and claricle-dib hang off it as peers and project through the
+ * eikopixel-png and eikopixel-dib hang off it as peers and project through the
  * ToSurface and FromSurface traits; eikogram, the Eikogram Drawing Model, is
  * the vector sibling beside it. Connector dashes march under animation,
  * disabled for prefers-reduced-motion.
@@ -34,7 +34,7 @@
       <desc id="flow-desc">
         The eikopixel raster super-model sits at the centre with its Surface,
         ToSurface and FromSurface traits, and shared LossReport. The
-        claricle-png and claricle-dib format models each project into it. The
+        eikopixel-png and eikopixel-dib format models each project into it. The
         vector sibling eikogram stands alongside.
       </desc>
 
@@ -76,10 +76,10 @@
         <text class="wire-label label-sibling" x="640" y="208">sibling</text>
       </g>
 
-      <!-- claricle-png format model node -->
+      <!-- eikopixel-png format model node -->
       <g class="node node-png">
         <rect x="60" y="64" width="170" height="88" rx="12"></rect>
-        <text class="node-title" x="145" y="100">claricle-png</text>
+        <text class="node-title" x="145" y="100">eikopixel-png</text>
         <text class="node-sub" x="145" y="118">PNG chunk-tree model</text>
         <g class="node-glyph">
           <line x1="108" y1="136" x2="182" y2="136"></line>
@@ -87,10 +87,10 @@
         </g>
       </g>
 
-      <!-- claricle-dib format model node -->
+      <!-- eikopixel-dib format model node -->
       <g class="node node-dib">
         <rect x="60" y="318" width="170" height="88" rx="12"></rect>
-        <text class="node-title" x="145" y="354">claricle-dib</text>
+        <text class="node-title" x="145" y="354">eikopixel-dib</text>
         <text class="node-sub" x="145" y="372">Windows DIB model</text>
         <g class="node-glyph">
           <line x1="108" y1="388" x2="182" y2="388"></line>
@@ -125,7 +125,7 @@
     </svg>
     <figcaption class="flow-caption">
       Formats project <strong>through the super-model</strong> &mdash;
-      <code>claricle-png</code> and <code>claricle-dib</code> implement
+      <code>eikopixel-png</code> and <code>eikopixel-dib</code> implement
       <code>ToSurface</code> and <code>FromSurface</code> against the
       <code>eikopixel</code> <code>Surface</code>, losses are reported through
       the shared <code>LossReport</code>, and <code>eikogram</code> is the
