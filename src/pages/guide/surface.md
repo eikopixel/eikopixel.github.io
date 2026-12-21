@@ -16,4 +16,4 @@ The crate declares no format-specific vocabulary and does no format I/O. It hold
 
 ## Where the Surface is implemented
 
-`claricle-png` and `claricle-dib` are the first format models that implement the traits against the Surface. The [projects page](/projects/) lists both crates with their repositories and crates.io pages.
+`eikopixel-png` and `eikopixel-dib` are the first format models that implement the traits against the Surface. The [projects page](/projects/) lists both crates with their repositories and crates.io pages.

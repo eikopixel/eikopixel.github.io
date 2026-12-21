@@ -9,9 +9,9 @@ describe('project register', () => {
     expect(new Set(names).size).toBe(names.length);
   });
 
-  it('every github link points at a repository in the claricle, eikogram, or eikopixel org', () => {
+  it('every github link points at a repository in the claricle, eikogram, eikomatrix, or eikopixel org', () => {
     for (const p of PROJECTS) {
-      expect(p.github).toMatch(/^https:\/\/github\.com\/(claricle|eikogram|eikopixel)\/[\w.-]+$/);
+      expect(p.github).toMatch(/^https:\/\/github\.com\/(claricle|eikogram|eikomatrix|eikopixel)\/[\w.-]+$/);
     }
   });
 
@@ -42,14 +42,14 @@ describe('project register', () => {
     expect(entry?.status).toBe('released');
     expect(entry?.language).toBe('rust');
     expect(entry?.site).toBe('https://www.eikopixel.org/');
-    expect(entry?.github).toBe('https://github.com/claricle/emf');
+    expect(entry?.github).toBe('https://github.com/eikogram/eikogram-emf-ruby');
     expect(entry?.syntaxes).toEqual(['PNG', 'DIB']);
   });
 
-  it('claricle-png and claricle-dib are the first format-model implementors', () => {
+  it('eikopixel-png and eikopixel-dib are the first format-model implementors', () => {
     const expected: Record<string, 'PNG' | 'DIB'> = {
-      'claricle-png': 'PNG',
-      'claricle-dib': 'DIB',
+      'eikopixel-png': 'PNG',
+      'eikopixel-dib': 'DIB',
     };
     for (const [name, syntax] of Object.entries(expected)) {
       const entry = PROJECTS.find((p) => p.name === name);
@@ -58,7 +58,7 @@ describe('project register', () => {
       expect(entry?.crate).toBe(name);
       expect(entry?.status).toBe('released');
       expect(entry?.language).toBe('rust');
-      expect(entry?.github).toBe('https://github.com/claricle/emf');
+      expect(entry?.github).toBe('https://github.com/eikogram/eikogram-emf-ruby');
       expect(entry?.syntaxes).toContain(syntax);
     }
     expect(byRole('format-model').length).toBe(2);

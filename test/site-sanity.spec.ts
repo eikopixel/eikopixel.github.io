@@ -21,7 +21,7 @@ describe('site sanity', () => {
   it('the register includes the core projects the thesis needs', () => {
     // the thesis requires the raster super-model and its first format models
     const names = PROJECTS.map((p) => p.name);
-    for (const required of ['eikopixel', 'claricle-png', 'claricle-dib']) {
+    for (const required of ['eikopixel', 'eikopixel-png', 'eikopixel-dib']) {
       expect(names, `${required} missing from the register`).toContain(required);
     }
   });
@@ -34,7 +34,7 @@ describe('site sanity', () => {
     expect(superModel?.crate).toBe('eikopixel');
     expect(superModel?.site).toBe('https://www.eikopixel.org/');
 
-    for (const name of ['claricle-png', 'claricle-dib']) {
+    for (const name of ['eikopixel-png', 'eikopixel-dib']) {
       const p = PROJECTS.find((x) => x.name === name);
       expect(p, `${name} missing`).toBeDefined();
       expect(p?.role).toBe('format-model');

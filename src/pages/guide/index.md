@@ -8,12 +8,12 @@ The guide documents eikopixel role by role. Each page covers one part of the ras
 
 ## The roles
 
-The register assigns every project exactly one role. eikopixel is the super-model: it holds the format-free raster Surface and the projection traits. claricle-png and claricle-dib are the format models: they implement the traits in their own crates and own the format vocabulary and the bytes of their formats. The hub and tool of the package map is claricle.
+The register assigns every project exactly one role. eikopixel is the super-model: it holds the format-free raster Surface and the projection traits. eikopixel-png and eikopixel-dib are the format models: they implement the traits in their own crates and own the format vocabulary and the bytes of their formats. The hub and tool of the package map is claricle.
 
 | Role | Provides | Projects |
 |------|----------|----------|
 | Super-model | The format-free raster Surface, the ToSurface and FromSurface traits, the shared LossReport | eikopixel |
-| Format models | Format-specific crates that implement the traits | claricle-png, claricle-dib |
+| Format models | Format-specific crates that implement the traits | eikopixel-png, eikopixel-dib |
 
 ## Where to start
 

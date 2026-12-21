@@ -34,7 +34,7 @@ npm run check:conformance   # baseline site checks against dist/
   the grid and the filter island). Every entry is a real repository; crates.io
   links exist only for published crates.
 - `src/components/ModelFlow.astro` — the signature element: eikopixel at the
-  centre, `claricle-png` and `claricle-dib` projecting through the traits,
+  centre, `eikopixel-png` and `eikopixel-dib` projecting through the traits,
   with the vector sibling eikogram beside it.
 - `src/components/Quickstart.astro` — verified snippets; do not add one that
   does not follow from the published crate documentation.

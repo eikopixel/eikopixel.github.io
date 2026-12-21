@@ -3,9 +3,10 @@
  *
  * eikopixel is the Eikogram Pixel Model — the format-free raster super-model.
  * Its format models implement the `ToSurface` / `FromSurface` traits in their
- * own crates: claricle-png and claricle-dib are the first implementors, both
- * published from the claricle/emf repository. The hub and tool of the package
- * map is claricle; the vector sibling is eikogram, the Eikogram Drawing Model.
+ * own crates: eikopixel-png and eikopixel-dib are the first implementors, both
+ * published from the eikogram/eikogram-emf-ruby repository. The hub and tool
+ * of the package map is claricle; the vector sibling is eikogram, the Eikogram
+ * Drawing Model.
  *
  * Every entry here describes a real repository. Registry links are only
  * present for packages that are actually published; each crate is published
@@ -78,7 +79,7 @@ export const PROJECTS: Project[] = [
     role: 'super-model',
     syntaxes: ['PNG', 'DIB'],
     packaging: 'native',
-    github: 'https://github.com/claricle/emf',
+    github: 'https://github.com/eikogram/eikogram-emf-ruby',
     site: 'https://www.eikopixel.org/',
     crate: 'eikopixel',
     status: 'released',
@@ -87,34 +88,34 @@ export const PROJECTS: Project[] = [
     order: 1,
   },
   {
-    id: 'claricle-png',
-    name: 'claricle-png',
-    title: 'claricle-png',
-    tagline: 'The Claricle PNG chunk-tree model.',
+    id: 'eikopixel-png',
+    name: 'eikopixel-png',
+    title: 'eikopixel-png',
+    tagline: 'The Eikopixel PNG chunk-tree model.',
     description:
-      'Claricle PNG chunk-tree model: strict decode, pixel surface and byte-faithful serializer. Published on crates.io at 0.2.0 as the PNG format model that implements the eikopixel traits.',
+      'Eikopixel PNG chunk-tree model: strict decode, pixel surface and byte-faithful serializer. Published on crates.io at 0.2.0 as the PNG format model that implements the eikopixel traits.',
     role: 'format-model',
     syntaxes: ['PNG'],
     packaging: 'native',
-    github: 'https://github.com/claricle/emf',
-    crate: 'claricle-png',
+    github: 'https://github.com/eikogram/eikogram-emf-ruby',
+    crate: 'eikopixel-png',
     status: 'released',
     language: 'rust',
     featured: true,
     order: 2,
   },
   {
-    id: 'claricle-dib',
-    name: 'claricle-dib',
-    title: 'claricle-dib',
-    tagline: 'The Claricle Windows DIB model.',
+    id: 'eikopixel-dib',
+    name: 'eikopixel-dib',
+    title: 'eikopixel-dib',
+    tagline: 'The Eikopixel Windows DIB model.',
     description:
-      'Claricle Windows DIB model: header zoo, pixel decode and serializer. Published on crates.io at 0.1.0 as the Windows DIB format model that implements the eikopixel traits.',
+      'Eikopixel Windows DIB model: header zoo, pixel decode and serializer. Published on crates.io at 0.1.0 as the Windows DIB format model that implements the eikopixel traits.',
     role: 'format-model',
     syntaxes: ['DIB'],
     packaging: 'native',
-    github: 'https://github.com/claricle/emf',
-    crate: 'claricle-dib',
+    github: 'https://github.com/eikogram/eikogram-emf-ruby',
+    crate: 'eikopixel-dib',
     status: 'released',
     language: 'rust',
     featured: true,

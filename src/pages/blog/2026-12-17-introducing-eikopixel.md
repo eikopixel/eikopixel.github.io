@@ -2,7 +2,7 @@
 layout: ../../components/BlogPostLayout.astro
 title: "Introducing eikopixel: the Eikogram Pixel Model"
 date: 2026-12-17
-description: "eikopixel is the format-free raster super-model: a pixel Surface, the ToSurface and FromSurface projection traits, and the shared LossReport. This post introduces the model, its first implementors claricle-png and claricle-dib, and the boundary between the surface and the formats."
+description: "eikopixel is the format-free raster super-model: a pixel Surface, the ToSurface and FromSurface projection traits, and the shared LossReport. This post introduces the model, its first implementors eikopixel-png and eikopixel-dib, and the boundary between the surface and the formats."
 authors:
   - Eikopixel Team
 ---
@@ -17,7 +17,7 @@ A third failure mode is structural. Most graphics tools give one format the role
 
 ## The model
 
-eikopixel is that model for raster images. It is the Eikogram Pixel Model, the raster super-model of the claricle package map, and it is published on crates.io at 0.1.0 from the claricle/emf repository. The crate provides a format-free representation of a raster image and the traits that connect the format models to it.
+eikopixel is that model for raster images. It is the Eikogram Pixel Model, the raster super-model of the claricle package map, and it is published on crates.io at 0.1.0 from the eikogram/eikogram-emf-ruby repository. The crate provides a format-free representation of a raster image and the traits that connect the format models to it.
 
 The central type is the `Surface`. A Surface carries a pixel buffer together with its width and height, its stride, its palette, its colour space and its alpha. These are the parts of a raster image that are common to every raster format: the pixels themselves, the geometry of the buffer, the colour table where a format uses one, the colour space of the values, and the representation of transparency.
 
@@ -31,17 +31,17 @@ This division has a practical consequence. A format model can be added to the pa
 
 ## The implementors
 
-Two format models implement the traits in their own crates, and both are published from the claricle/emf repository.
+Two format models implement the traits in their own crates, and both are published from the eikogram/eikogram-emf-ruby repository.
 
-`claricle-png` is the Claricle PNG chunk-tree model. It provides strict decode, a pixel surface and a byte-faithful serializer, and it is published on crates.io at 0.2.0.
+`eikopixel-png` is the Eikopixel PNG chunk-tree model. It provides strict decode, a pixel surface and a byte-faithful serializer, and it is published on crates.io at 0.2.0.
 
-`claricle-dib` is the Claricle Windows DIB model. It provides the header zoo, pixel decode and a serializer, and it is published on crates.io at 0.1.0.
+`eikopixel-dib` is the Eikopixel Windows DIB model. It provides the header zoo, pixel decode and a serializer, and it is published on crates.io at 0.1.0.
 
-The EMF vector model, claricle-emf, is not one of them: it projects through the eikogram drawing model rather than through eikopixel.
+The EMF vector model, eikogram-emf, is not one of them: it projects through the eikogram drawing model rather than through eikopixel.
 
 ## The sibling
 
-eikogram, the Eikogram Drawing Model, is the vector super-model of the same package map, and eikopixel is its raster peer. eikogram holds the vector drawing model and has its own site at [eikogram.org](https://www.eikogram.org/); eikopixel holds the pixel surface. The hub and tool of the package map is claricle at [github.com/claricle](https://github.com/claricle), and the eikopixel organisation at [github.com/eikopixel](https://github.com/eikopixel) carries the raster super-model's home and this site.
+eikogram, the Eikogram Drawing Model, is the vector super-model of the same package map, and eikopixel is its raster peer. eikogram holds the vector drawing model and has its own site at [eikogram.org](https://www.eikogram.org/); eikopixel holds the pixel surface. The hub and tool of the package map is claricle at [github.com/claricle](https://github.com/claricle), and the eikopixel organisation at [github.com/eikopixel](https://github.com/eikopixel) carries the raster family — the super-model, the format models and this site. The vector family lives in the eikogram organisation at [github.com/eikogram](https://github.com/eikogram), matrix symbols in the eikomatrix organisation, and linear bar codes in the eikobar organisation.
 
 ## The register
 
@@ -50,8 +50,8 @@ The register of this site states what each project is, and the projects page lin
 | Crate | Role | Published |
 |-------|------|-----------|
 | eikopixel | Super-model: the Surface, ToSurface and FromSurface, LossReport | 0.1.0 |
-| claricle-png | Format model: PNG chunk-tree model | 0.2.0 |
-| claricle-dib | Format model: Windows DIB model | 0.1.0 |
+| eikopixel-png | Format model: PNG chunk-tree model | 0.2.0 |
+| eikopixel-dib | Format model: Windows DIB model | 0.1.0 |
 
 ## Getting started
 
@@ -59,8 +59,8 @@ Each crate installs independently with Cargo. The super-model and its two implem
 
 ```sh
 cargo add eikopixel
-cargo add claricle-png
-cargo add claricle-dib
+cargo add eikopixel-png
+cargo add eikopixel-dib
 ```
 
 The guide describes the [Surface](/guide/surface/) and the [projection traits](/guide/traits/), and the projects page presents the full register with status and links for every project.
