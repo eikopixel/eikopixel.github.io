@@ -47,18 +47,18 @@ describe('project register', () => {
   });
 
   it('eikopixel-png and eikopixel-dib are the first format-model implementors', () => {
-    const expected: Record<string, 'PNG' | 'DIB'> = {
-      'eikopixel-png': 'PNG',
-      'eikopixel-dib': 'DIB',
+    const expected: Record<string, { syntax: 'PNG' | 'DIB'; github: string }> = {
+      'eikopixel-png': { syntax: 'PNG', github: 'https://github.com/eikopixel/eikopixel-png' },
+      'eikopixel-dib': { syntax: 'DIB', github: 'https://github.com/eikogram/eikogram-emf-ruby' },
     };
-    for (const [name, syntax] of Object.entries(expected)) {
+    for (const [name, { syntax, github }] of Object.entries(expected)) {
       const entry = PROJECTS.find((p) => p.name === name);
       expect(entry, `${name} missing from the register`).toBeDefined();
       expect(entry?.role).toBe('format-model');
       expect(entry?.crate).toBe(name);
       expect(entry?.status).toBe('released');
       expect(entry?.language).toBe('rust');
-      expect(entry?.github).toBe('https://github.com/eikogram/eikogram-emf-ruby');
+      expect(entry?.github).toBe(github);
       expect(entry?.syntaxes).toContain(syntax);
     }
     expect(byRole('format-model').length).toBe(2);

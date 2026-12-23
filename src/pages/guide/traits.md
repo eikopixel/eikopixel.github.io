@@ -16,7 +16,7 @@ A projection does not always carry every detail across. The shared `LossReport` 
 
 ## The implementors
 
-`eikopixel-png` and `eikopixel-dib` are the first format models that implement the traits in their own crates. `eikopixel-png` is the Eikopixel PNG chunk-tree model — strict decode, pixel surface, byte-faithful serializer — published on crates.io at 0.2.0. `eikopixel-dib` is the Eikopixel Windows DIB model — header zoo, pixel decode, serializer — published on crates.io at 0.1.0. The super-model itself is published on crates.io at `eikopixel` 0.1.0, and all three crates live in the eikogram/eikogram-emf-ruby repository.
+`eikopixel-png` and `eikopixel-dib` are the first format models that implement the traits in their own crates. `eikopixel-png` is the Eikopixel PNG chunk-tree model — strict decode, pixel surface, byte-faithful serializer — published on crates.io at 0.2.0. `eikopixel-dib` is the Eikopixel Windows DIB model — header zoo, pixel decode, serializer — published on crates.io at 0.1.0. The super-model itself is published on crates.io at `eikopixel` 0.1.0. The eikopixel-png crate lives in the eikopixel/eikopixel-png repository, the eikopixel and eikopixel-dib crates live in the eikogram/eikogram-emf-ruby repository, and the Ruby gem of the same name, the pure-Ruby PNG validator, lives in the eikopixel/eikopixel-png-ruby repository.
 
 ## The vector sibling
 
