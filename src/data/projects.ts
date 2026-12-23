@@ -3,10 +3,12 @@
  *
  * eikopixel is the Eikogram Pixel Model — the format-free raster super-model.
  * Its format models implement the `ToSurface` / `FromSurface` traits in their
- * own crates: eikopixel-png and eikopixel-dib are the first implementors, both
- * published from the eikogram/eikogram-emf-ruby repository. The hub and tool
- * of the package map is claricle; the vector sibling is eikogram, the Eikogram
- * Drawing Model.
+ * own crates: eikopixel-png and eikopixel-dib are the first implementors.
+ * eikopixel-png is published from the eikopixel/eikopixel-png repository, and
+ * eikopixel and eikopixel-dib from the eikogram/eikogram-emf-ruby repository.
+ * The Ruby gem eikopixel-png, the pure-Ruby PNG validator of the same name,
+ * lives in eikopixel/eikopixel-png-ruby. The hub and tool of the package map
+ * is claricle; the vector sibling is eikogram, the Eikogram Drawing Model.
  *
  * Every entry here describes a real repository. Registry links are only
  * present for packages that are actually published; each crate is published
@@ -93,11 +95,11 @@ export const PROJECTS: Project[] = [
     title: 'eikopixel-png',
     tagline: 'The Eikopixel PNG chunk-tree model.',
     description:
-      'Eikopixel PNG chunk-tree model: strict decode, pixel surface and byte-faithful serializer. Published on crates.io at 0.2.0 as the PNG format model that implements the eikopixel traits.',
+      'Eikopixel PNG chunk-tree model: strict decode, pixel surface and byte-faithful serializer. Published on crates.io at 0.2.0 as the PNG format model that implements the eikopixel traits. The Ruby gem of the same name, the pure-Ruby PNG validator, lives in eikopixel/eikopixel-png-ruby.',
     role: 'format-model',
     syntaxes: ['PNG'],
     packaging: 'native',
-    github: 'https://github.com/eikogram/eikogram-emf-ruby',
+    github: 'https://github.com/eikopixel/eikopixel-png',
     crate: 'eikopixel-png',
     status: 'released',
     language: 'rust',

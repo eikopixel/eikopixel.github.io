@@ -31,9 +31,9 @@ This division has a practical consequence. A format model can be added to the pa
 
 ## The implementors
 
-Two format models implement the traits in their own crates, and both are published from the eikogram/eikogram-emf-ruby repository.
+Two format models implement the traits in their own crates: eikopixel-png lives in the eikopixel/eikopixel-png repository, and eikopixel-dib is published from the eikogram/eikogram-emf-ruby repository.
 
-`eikopixel-png` is the Eikopixel PNG chunk-tree model. It provides strict decode, a pixel surface and a byte-faithful serializer, and it is published on crates.io at 0.2.0.
+`eikopixel-png` is the Eikopixel PNG chunk-tree model. It provides strict decode, a pixel surface and a byte-faithful serializer, and it is published on crates.io at 0.2.0. The Ruby gem of the same name is the pure-Ruby PNG validator in the eikopixel/eikopixel-png-ruby repository.
 
 `eikopixel-dib` is the Eikopixel Windows DIB model. It provides the header zoo, pixel decode and a serializer, and it is published on crates.io at 0.1.0.
 

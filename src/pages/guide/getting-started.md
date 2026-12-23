@@ -4,7 +4,7 @@ title: "Getting started"
 description: "The published eikopixel crates install with Cargo; crate names and versions are the ones on crates.io."
 ---
 
-The eikopixel crates are Rust packages published on crates.io and live in the eikogram/eikogram-emf-ruby repository. They install with Cargo, and each crate installs independently.
+The eikopixel crates are Rust packages published on crates.io. The eikopixel-png crate lives in the eikopixel/eikopixel-png repository; the eikopixel and eikopixel-dib crates live in the eikogram/eikogram-emf-ruby repository. They install with Cargo, and each crate installs independently. The Ruby gem eikopixel-png, the pure-Ruby PNG validator of the same name, lives in the eikopixel/eikopixel-png-ruby repository.
 
 ## Installation
 
